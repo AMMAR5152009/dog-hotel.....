@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Loving Homes - فندق راقٍ لإقامة الكلاب في هونغ كونغ. حزم إقامة، رعاية، تمشية، حالقة ومنتجع، ومرافق آمنة." />
+  <title>Loving Homes | فندق الكلاب</title>
+
+  <!-- خط عربي عصري (اختياري) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#101826cc;
+      --cardSolid:#101826;
+      --text:#eef3fb;
+      --muted:#b7c3d6;
+      --line:rgba(255,255,255,.10);
+      --accent:#6ee7ff;
+      --accent2:#a78bfa;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+      --container: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Cairo", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: var(--bg);
+      line-height:1.75;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--container); margin:0 auto; padding:0 18px}
+    .sr-only{
+      position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+      clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+
+    /* ====== فيديو خلفية للموقع كله ====== */
+    .site-bg{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:-3;
+      transform: scale(1.02);
+      filter:saturate(1.05) contrast(1.05);
+    }
+    .site-bg-overlay{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+        linear-gradient(180deg, rgba(11,15,20,.45), rgba(11,15,20,.82) 70%, rgba(11,15,20,.95)),
+        radial-gradient(900px 500px at 20% 10%, rgba(110,231,255,.12), transparent 60%),
+        radial-gradient(900px 500px at 85% 30%, rgba(167,139,250,.12), transparent 60%);
+      pointer-events:none;
+    }
+
+    /* Skip link */
+    .skip{
+      position:absolute; right:12px; top:12px;
+      background:var(--text); color:#111;
+      padding:10px 12px; border-radius:12px; transform:translateY(-140%);
+      transition:transform .2s ease;
+      z-index:9999;
+    }
+    .skip:focus{transform:translateY(0)}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,20,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; min-width: 220px;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(110,231,255,.30), rgba(167,139,250,.30));
+      border:1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      flex:0 0 auto;
+    }
+    .brand h1{
+      margin:0;
+      font-size:16px;
+      line-height:1.2;
+    }
+    .brand p{
+      margin:0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .menu{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      justify-content:flex-start;
+    }
+    .menu a{
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+      color:var(--muted);
+      font-size:14px;
+      transition:transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .menu a:hover{
+      color:var(--text);
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      transform: translateY(-1px);
+    }
+    .menu a.is-active{
+      color:var(--text);
+      border-color: rgba(110,231,255,.25);
+      background: rgba(255,255,255,.08);
+    }
+
+    .nav-cta{
+      display:flex; align-items:center; gap:10px;
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.10)}
+    .btn:active{transform: translateY(0)}
+    .btn--primary{
+      border-color: rgba(110,231,255,.35);
+      background: linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.16));
+    }
+    .btn--primary:hover{
+      border-color: rgba(110,231,255,.55);
+      background: linear-gradient(135deg, rgba(110,231,255,.22), rgba(167,139,250,.20));
+    }
+    .btn--ghost{
+      background: transparent;
+    }
+
+    .hamburger{
+      display:none;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+    }
+
+    /* ====== نظام الصفحات داخل ملف واحد ====== */
+    .page{display:none; animation: fadePage .35s ease;}
+    .page.active{display:block;}
+    .hero.page.active{display:grid;} /* لأن hero يحتاج grid */
+    @keyframes fadePage{
+      from{opacity:0; transform:translateY(10px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    /* Sections */
+    section{padding:58px 0}
+    section.hero{padding:0} /* لا نريد padding على الهيرو */
+
+    /* Hero */
+    .hero{
+      position:relative;
+      min-height: calc(100vh - 70px);
+      display:grid;
+      align-items:center;
+      overflow:hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero__content{
+      position:relative;
+      padding:56px 0 48px;
+    }
+    .hero__grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:26px;
+      align-items:center;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:6px 10px;
+      border-radius:999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size:13px;
+      width:fit-content;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(110,231,255,.12);
+    }
+
+    .hero h2{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height:1.15;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 62ch;
+    }
+    .hero__actions{
+      margin-top:18px;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+
+    .hero__card{
+      border-radius: var(--radius);
+      background: rgba(16,24,38,.62);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+    .stat{
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.12);
+      padding:12px;
+    }
+    .stat b{display:block; font-size:16px}
+    .stat span{display:block; color:var(--muted); font-size:12px}
+
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:18px;
+    }
+    .section-title h3{
+      margin:0;
+      font-size: 26px;
+      line-height:1.2;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      max-width: 62ch;
+      font-size: 14px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      background: rgba(16,24,38,.55);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 12px 34px rgba(0,0,0,.25);
+      padding:18px;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{
+      transform: translateY(-3px);
+      border-color: rgba(110,231,255,.22);
+      background: rgba(16,24,38,.68);
+    }
+    .card h4{margin:0 0 8px; font-size:18px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+      font-size:12px;
+      width: fit-content;
+      margin-bottom:10px;
+    }
+
+    .list{
+      margin:10px 0 0;
+      padding:0 18px 0 0; /* RTL */
+      color:var(--muted);
+      font-size:14px;
+    }
+    .list li{margin:6px 0}
+
+    /* Packages */
+    .price{
+      display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+      margin-top:8px;
+      border-top:1px solid rgba(255,255,255,.10);
+      padding-top:12px;
+    }
+    .tag{
+      font-size:12px;
+      color: rgba(255,255,255,.90);
+      background: linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.18));
+      border:1px solid rgba(255,255,255,.16);
+      padding:6px 10px;
+      border-radius:999px;
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .shot{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      box-shadow: 0 12px 34px rgba(0,0,0,.25);
+      min-height: 160px;
+      position:relative;
+    }
+    .shot img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transform: scale(1.03);
+      transition: transform .35s ease;
+    }
+    .shot:hover img{transform: scale(1.08)}
+    .shot:nth-child(1){grid-column: span 7; min-height: 280px}
+    .shot:nth-child(2){grid-column: span 5; min-height: 280px}
+    .shot:nth-child(3){grid-column: span 4}
+    .shot:nth-child(4){grid-column: span 4}
+    .shot:nth-child(5){grid-column: span 4}
+
+    /* FAQ */
+    details{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(16,24,38,.55);
+      padding:14px 16px;
+    }
+    details summary{
+      cursor:pointer;
+      font-weight:700;
+      color: var(--text);
+    }
+    details p{color:var(--muted); margin:10px 0 0}
+
+    /* Contact */
+    .contact-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    form{
+      display:grid;
+      gap:10px;
+    }
+    label{font-size:13px; color:var(--muted)}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline:none;
+      transition: border-color .15s ease, background .15s ease;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(110,231,255,.50);
+      background: rgba(0,0,0,.26);
+    }
+    textarea{min-height:120px; resize:vertical}
+
+    .hint{
+      color:var(--muted);
+      font-size:13px;
+      margin:0;
+    }
+
+    .status{
+      display:none;
+      margin-top:10px;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(52,211,153,.12);
+      color: rgba(255,255,255,.92);
+    }
+    .status.show{display:block}
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 16px; bottom: 16px;
+      z-index: 9999;
+      display:none;
+      min-width: 260px;
+      max-width: 92vw;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(16,24,38,.92);
+      box-shadow: var(--shadow);
+    }
+    .toast.show{display:block; animation: pop .25s ease}
+    @keyframes pop{from{transform:translateY(10px); opacity:0} to{transform:translateY(0); opacity:1}}
+    .toast b{display:block; margin-bottom:2px}
+    .toast span{color:var(--muted); font-size:13px}
+
+    /* WhatsApp FAB */
+    .fab{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9998;
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,.14);
+      background: linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.18));
+      box-shadow: var(--shadow);
+      transition: transform .18s ease;
+    }
+    .fab:hover{transform: translateY(-2px)}
+    .fab svg{width:24px; height:24px}
+
+    /* Reveal animations */
+    .reveal{opacity:0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease}
+    .reveal.is-visible{opacity:1; transform: translateY(0)}
+
+    /* Footer */
+    footer{
+      padding:26px 0;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      background: rgba(0,0,0,.12);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero__grid{grid-template-columns: 1fr; }
+      .brand{min-width:auto}
+      .stats{grid-template-columns:1fr 1fr}
+      .grid-3{grid-template-columns: 1fr}
+      .grid-2{grid-template-columns: 1fr}
+      .contact-wrap{grid-template-columns:1fr}
+      .shot:nth-child(1), .shot:nth-child(2){grid-column: span 12}
+      .shot:nth-child(3), .shot:nth-child(4), .shot:nth-child(5){grid-column: span 12}
+      .menu{display:none; width:100%}
+      .menu.open{display:flex}
+      .hamburger{display:inline-flex; align-items:center; justify-content:center}
+      .nav{flex-wrap:wrap}
+      .nav-cta{margin-inline-start:auto}
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .reveal{opacity:1; transform:none; transition:none}
+      .shot img{transition:none; transform:none}
+      .btn{transition:none}
+      .fab{transition:none}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- فيديو الخلفية (محلي + احتياطي أونلاين) -->
+  <video class="site-bg" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg">
+    <!-- 1) ضع فيديوك هنا -->
+    <source src="assets/hero.mp4" type="video/mp4" />
+    <!-- 2) احتياطي: فيديو أونلاين إذا ما عندك ملف محلي -->
+    <source src="https://cdn.coverr.co/videos/coverr-dog-running-in-the-park-1573/1080p.mp4" type="video/mp4" />
+  </video>
+  <div class="site-bg-overlay" aria-hidden="true"></div>
+
+  <a class="skip" href="#main">تخطي إلى المحتوى</a>
+
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <div class="brand" aria-label="شعار الموقع واسم الشركة">
+          <div class="logo" aria-hidden="true" title="Loving Homes">
+            <!-- Logo (SVG) متوسط الحجم ومرتب -->
+            <svg viewBox="0 0 64 64" width="26" height="26" role="img" aria-label="شعار مخلب مع قلب">
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#6ee7ff"/>
+                  <stop offset="1" stop-color="#a78bfa"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#g)" d="M32 52c-7.5-6.3-13-10.8-16.6-14.6C11.4 33.3 10 30.5 10 27.8 10 23.5 13.4 20 17.7 20c2.4 0 4.7 1.1 6.2 2.8 1.5-1.7 3.8-2.8 6.2-2.8 4.3 0 7.7 3.5 7.7 7.8 0 2.7-1.4 5.5-5.4 9.6C45 41.2 39.5 45.7 32 52z"/>
+              <circle cx="14" cy="14" r="6" fill="rgba(255,255,255,.85)"/>
+              <circle cx="28" cy="10" r="6" fill="rgba(255,255,255,.85)"/>
+              <circle cx="36" cy="10" r="6" fill="rgba(255,255,255,.85)"/>
+              <circle cx="50" cy="14" r="6" fill="rgba(255,255,255,.85)"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Loving Homes</h1>
+            <p>فندق راقٍ لإقامة الكلاب — هونغ كونغ</p>
+          </div>
+        </div>
+
+        <button class="hamburger" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="فتح/إغلاق القائمة">
+          ☰
+        </button>
+
+        <!-- لاحظ: data-page = اسم الصفحة -->
+        <div class="menu" id="menu">
+          <a href="#home" data-page="home">الرئيسية</a>
+          <a href="#about" data-page="about">عن الفندق</a>
+          <a href="#facilities" data-page="facilities">المرافق</a>
+          <a href="#packages" data-page="packages">الحزم</a>
+          <a href="#gallery" data-page="gallery">صور</a>
+          <a href="#faq" data-page="faq">أسئلة</a>
+          <a href="#contact" data-page="contact">تواصل</a>
+        </div>
+
+        <div class="nav-cta">
+          <a class="btn btn--primary" id="waTop" href="#" rel="noopener">واتساب</a>
+          <a class="btn btn--ghost" href="#contact" data-page="contact">اطلب معلومات</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- PAGE: HOME -->
+    <section class="hero page active" id="home" aria-label="واجهة الموقع">
+      <div class="container hero__content">
+        <div class="hero__grid">
+          <div class="reveal">
+            <div class="kicker"><span class="dot" aria-hidden="true"></span> إقامة آمنة • رعاية يومية • صور وتحديثات</div>
+            <h2>مكان مريح وآمن لكلبك… وكأنّه في بيته</h2>
+            <p>
+              نقدم حزم إقامة مرنة وخدمات متكاملة تشمل التمشية اليومية، المراقبة، مناطق لعب داخلية وخارجية،
+              صالة للحلاقة والمنتجع، وخدمات بيطرية متاحة على مدار 24 ساعة.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#packages" data-page="packages">استعرض الحزم</a>
+              <a class="btn" href="#contact" data-page="contact">أرسل رسالة</a>
+            </div>
+
+            <div class="stats" aria-label="مزايا سريعة">
+              <div class="stat">
+                <b>24/7</b>
+                <span>خدمات بيطرية متاحة</span>
+              </div>
+              <div class="stat">
+                <b>آمن</b>
+                <span>مراعي خارجية مسيّجة</span>
+              </div>
+              <div class="stat">
+                <b>راحة</b>
+                <span>تدفئة/تبريد تحت الأرضية</span>
+              </div>
+              <div class="stat">
+                <b>تحديثات</b>
+                <span>صور يومية حسب الحزمة</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero__card reveal" aria-label="بطاقة معلومات سريعة">
+            <div class="pill">⭐ تصميم عصري + متجاوب + سهل الاستخدام</div>
+            <h4 style="margin:0 0 8px">خدماتنا الأبرز</h4>
+            <ul class="list">
+              <li>غرف مريحة مع تلفزيون وتدفئة/تبريد أرضي</li>
+              <li>خدمة توصيل من/إلى المكان</li>
+              <li>حظيرة لعب داخلية + مساحة عشب خاصة</li>
+              <li>تمشية في الغابات + مراقبة الحيوانات الأليفة</li>
+              <li>جلسات حلاقة وتنظيف (حسب الحزمة)</li>
+            </ul>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn btn--primary" id="waCard" href="#" rel="noopener">تواصل واتساب</a>
+              <a class="btn" href="#faq" data-page="faq">مساعدة بالحزم</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: ABOUT -->
+    <section id="about" class="page">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>عن Loving Homes</h3>
+            <p>نركز على الراحة، الأمان، والاهتمام اليومي—لأن كل كلب له احتياجاته الخاصة.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card reveal">
+            <div class="pill">🎯 هدفنا</div>
+            <h4>تجربة إقامة بدون توتر</h4>
+            <p>
+              نوفّر بيئة نظيفة، منظمة، وآمنة. مع روتين يومي متوازن يجمع بين اللعب، التمشية، الراحة، والمتابعة.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <div class="pill">🧭 مناسب لـ</div>
+            <h4>الكلاب من مختلف الأحجام</h4>
+            <p>
+              سواء إقامة قصيرة، يوم واحد، أو إقامة طويلة… لدينا حزم جاهزة وحزم مخصصة للكلاب ذات المتطلبات الإضافية.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: FACILITIES -->
+    <section id="facilities" class="page">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>المرافق المقدمة</h3>
+            <p>كل ما يحتاجه كلبك من راحة، لعب، عناية، وأمان.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="pill">🧼 عناية</div>
+            <h4>صالة للحلاقة ومنتجع</h4>
+            <p>جلسات حلاقة وتنظيف اختيارية حسب الحزمة أو حسب الطلب.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="pill">🏠 غرف</div>
+            <h4>تدفئة/تبريد تحت الأرضية + تلفزيون</h4>
+            <p>غرف مجهّزة لراحة الكلب طوال اليوم وفي كل المواسم.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="pill">🚐 توصيل</div>
+            <h4>خدمة من وإلى المكان</h4>
+            <p>استلام وتسليم الكلب بسهولة (حسب الترتيب).</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="pill">🌿 خارجية</div>
+            <h4>مراعي خارجية آمنة</h4>
+            <p>مناطق لعب خارجية مسيّجة لمزيد من الحركة والمرح.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="pill">🩺 صحة</div>
+            <h4>خدمات بيطرية 24 ساعة</h4>
+            <p>راحة بال كاملة أثناء الإقامة مع توفر الدعم الطبي عند الحاجة.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="pill">🎾 داخلية</div>
+            <h4>حظيرة لعب داخلية</h4>
+            <p>مناسبة للأيام الممطرة وللعب المنظم تحت إشراف.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: PACKAGES -->
+    <section id="packages" class="page">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>الحزم المقدمة</h3>
+            <p>اختر الحزمة المناسبة—وسنساعدك إن لم تكن متأكدًا.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="pill">🌟 المميزة</div>
+            <h4>Premium</h4>
+            <ul class="list">
+              <li>المشي/أنشطة: 4 مرات يوميًا</li>
+              <li>مساحة عشب خاصة</li>
+              <li>تحديثات وصور يومية</li>
+              <li>مكافآت (حسب الاتفاق)</li>
+            </ul>
+            <div class="price">
+              <span class="tag">الأعلى رعاية</span>
+              <a class="btn btn--primary" href="#contact" data-page="contact">اسأل عن السعر</a>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="pill">✅ الكلاسيكية</div>
+            <h4>Classic</h4>
+            <ul class="list">
+              <li>المشي/أنشطة: 3 مرات يوميًا</li>
+              <li>حظيرة لعب داخلية</li>
+              <li>منطقة للاسترخاء</li>
+              <li>جلسة حلاقة وتنظيف</li>
+            </ul>
+            <div class="price">
+              <span class="tag">الأكثر توازنًا</span>
+              <a class="btn btn--primary" href="#contact" data-page="contact">اسأل عن السعر</a>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="pill">☀️ اليوم</div>
+            <h4>Day</h4>
+            <ul class="list">
+              <li>المشي: مرتين يوميًا</li>
+              <li>منطقة لعب خارجية</li>
+              <li>مسار رشاقة</li>
+              <li>حفرة رمل للعب</li>
+            </ul>
+            <div class="price">
+              <span class="tag">مناسبة ليوم واحد</span>
+              <a class="btn btn--primary" href="#contact" data-page="contact">اسأل عن السعر</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal" style="margin-top:14px">
+          <div class="pill">🧩 حزم مخصصة</div>
+          <h4>للإقامات الطويلة أو المتطلبات الإضافية</h4>
+          <p style="margin:0; color:var(--muted)">
+            تتوفر حزم مخصصة. يرجى التواصل معنا لترتيب التفاصيل (نوع الإقامة، النظام الغذائي، الأدوية، متطلبات خاصة…).
+          </p>
+        </div>
+      </div>
+    </section>
+<!-- PAGE: GALLERY -->
+<section id="gallery" class="page">
+  <div class="container">
+    <div class="section-title">
+      <div>
+        <h3>صور ذات صلة</h3>
+        <p>الصور تعمل محليًا من مجلد assets.</p>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="shot reveal">
+        <img alt="صورة 1" src="./assets/gallery-1.jpg" loading="lazy">
+      </div>
+      <div class="shot reveal">
+        <img alt="صورة 2" src="./assets/gallery-2.jpg" loading="lazy">
+      </div>
+      <div class="shot reveal">
+        <img alt="صورة 3" src="./assets/gallery-3.jpg" loading="lazy">
+      </div>
+      <div class="shot reveal">
+        <img alt="صورة 4" src="./assets/gallery-4.jpg" loading="lazy">
+      </div>
+      <div class="shot reveal">
+        <img alt="صورة 5" src="./assets/gallery-5.jpg" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- PAGE: FAQ -->
+    <section id="faq" class="page">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>مساعدة ومشورة حول الحزم</h3>
+            <p>أسئلة سريعة تساعد العميل على اختيار الحزمة المناسبة.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <details class="reveal">
+            <summary>أي حزمة تناسب الكلب النشيط جدًا؟</summary>
+            <p>غالبًا “المميزة” لأنها توفر 4 أنشطة/تمشيات يوميًا وتحديثات وصور يومية.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>هل يوجد خيار ليوم واحد فقط؟</summary>
+            <p>نعم، حزمة “اليوم” مناسبة للزيارة اليومية مع تمشية مرتين ومسارات لعب.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>هل يمكن ترتيب حزمة خاصة لإقامة طويلة؟</summary>
+            <p>نعم، نوفر حزم مخصصة للإقامات الطويلة أو للكلاب ذات المتطلبات الإضافية—تواصل معنا للتفاصيل.</p>
+          </details>
+
+          <details class="reveal">
+            <summary>هل يوجد توصيل واستلام؟</summary>
+            <p>نعم، خدمة التوصيل “من وإلى المكان” متاحة حسب الترتيب.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: CONTACT -->
+    <section id="contact" class="page">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>تواصل معنا</h3>
+            <p>أرسل رسالة وسنعود لك بمعلومات الحزمة المناسبة. (سيظهر لك تأكيد الإرسال من الموقع مباشرة)</p>
+          </div>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="card reveal">
+            <h4 style="margin:0 0 10px">بيانات التواصل</h4>
+            <p class="hint" style="margin-bottom:10px">
+              واتساب: <b dir="ltr">0798977944</b>
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn btn--primary" id="waContact" href="#" rel="noopener">تواصل عبر واتساب</a>
+              <a class="btn" href="tel:0798977944">اتصال</a>
+            </div>
+
+            <hr style="border:0; border-top:1px solid rgba(255,255,255,.10); margin:14px 0">
+
+            <p class="hint" style="margin:0">
+              ⓘ لإرسال الرسائل فعليًا إلى بريدك/نظامك، تحتاج ربط النموذج بخدمة استقبال (Backend أو خدمة نماذج).
+              حالياً النموذج يعرض تأكيد الإرسال للمستخدم كما طلبت.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h4 style="margin:0 0 10px">نموذج الرسائل</h4>
+
+            <form id="contactForm" novalidate>
+              <div>
+                <label for="name">الاسم</label>
+                <input id="name" name="name" type="text" placeholder="اكتب اسمك" required />
+              </div>
+
+              <div>
+                <label for="phone">رقم الهاتف</label>
+                <input id="phone" name="phone" type="tel" placeholder="مثال: 07xxxxxxxx" required />
+              </div>
+
+              <div>
+                <label for="email">البريد الإلكتروني</label>
+                <input id="email" name="email" type="email" placeholder="example@email.com" required />
+              </div>
+
+              <div>
+                <label for="package">اختر الحزمة</label>
+                <select id="package" name="package" required>
+                  <option value="" selected disabled>— اختر —</option>
+                  <option value="المميزة">المميزة (Premium)</option>
+                  <option value="الكلاسيكية">الكلاسيكية (Classic)</option>
+                  <option value="اليوم">اليوم (Day)</option>
+                  <option value="مخصصة">مخصصة</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message">الرسالة</label>
+                <textarea id="message" name="message" placeholder="اكتب التفاصيل (مدة الإقامة، سلالة الكلب، احتياجات خاصة…)" required></textarea>
+              </div>
+
+              <button class="btn btn--primary" type="submit">إرسال الرسالة</button>
+
+              <!-- رسالة داخل الصفحة -->
+              <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <b id="toastTitle">تم الإرسال ✅</b>
+      <span id="toastMsg">تم إرسال رسالتك بنجاح من الموقع.</span>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a class="fab" id="waFab" href="#" aria-label="تواصل واتساب" rel="noopener">
+      <svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp icon">
+        <path fill="rgba(255,255,255,.92)" d="M12.04 2C6.53 2 2.06 6.47 2.06 11.98c0 1.76.46 3.48 1.33 4.99L2 22l5.18-1.35c1.46.8 3.1 1.22 4.86 1.22h.01c5.51 0 9.98-4.47 9.98-9.98C22.03 6.47 17.55 2 12.04 2Zm5.82 14.03c-.24.67-1.17 1.24-1.9 1.4-.5.11-1.16.2-3.77-.79-3.34-1.27-5.5-4.4-5.67-4.62-.16-.22-1.35-1.8-1.35-3.43 0-1.63.85-2.43 1.16-2.76.31-.33.67-.41.9-.41h.65c.2 0 .47-.07.74.56.24.61.84 2.1.91 2.25.08.16.13.35.02.57-.11.22-.16.35-.31.54-.15.19-.32.42-.46.56-.15.15-.3.31-.13.61.16.3.72 1.19 1.55 1.92 1.06.94 1.96 1.23 2.26 1.37.3.13.47.11.65-.08.18-.19.75-.88.95-1.18.2-.3.4-.24.67-.14.28.11 1.77.83 2.08.98.31.15.51.22.59.34.08.12.08.7-.16 1.37Z"/>
+      </svg>
+    </a>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center">
+        <span>© <span id="year"></span> Loving Homes — جميع الحقوق محفوظة</span>
+        <span>واتساب: <b dir="ltr">0798977944</b></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ========= إعداد واتساب =========
+    // رقمك بالصيغة الدولية (بدون + وبدون صفر البداية)
+    // 0798977944 => 962798977944
+    var DISPLAY_WHATSAPP_NUMBER = "0798977944";
+    var WHATSAPP_E164 = "962798977944";
+
+    function buildWhatsAppLink() {
+      if (!WHATSAPP_E164) return "#";
+      var text = encodeURIComponent("مرحباً، أريد الاستفسار عن حزم Loving Homes.");
+      return "https://wa.me/" + WHATSAPP_E164 + "?text=" + text;
+    }
+
+    function applyWhatsAppLinks() {
+      var waHref = buildWhatsAppLink();
+      var ids = ["waTop","waCard","waContact","waFab"];
+      for (var i=0; i<ids.length; i++){
+        var el = document.getElementById(ids[i]);
+        if (!el) continue;
+        el.href = waHref;
+        el.target = "_blank";
+        el.rel = "noopener";
+        if (waHref === "#") {
+          el.title = "ضع رقم واتساب بالصيغة الدولية داخل الكود (WHATSAPP_E164)";
+        }
+      }
+    }
+    applyWhatsAppLinks();
+
+    // ========= قائمة الموبايل =========
+    var menuBtn = document.getElementById("menuBtn");
+    var menu = document.getElementById("menu");
+
+    function closeMenu(){
+      if (!menu || !menuBtn) return;
+      if (menu.classList.contains("open")){
+        menu.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded","false");
+      }
+    }
+
+    if (menuBtn && menu) {
+      menuBtn.addEventListener("click", function(){
+        var isOpen = menu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    }
+
+    // ========= نظام الصفحات =========
+    var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+    var pageIds = {};
+    for (var p=0; p<pages.length; p++){
+      if (pages[p].id) pageIds[pages[p].id] = true;
+    }
+
+    function setActiveNav(pageId){
+      var links = document.querySelectorAll(".menu a[data-page]");
+      for (var i=0; i<links.length; i++){
+        var id = links[i].getAttribute("data-page");
+        if (id === pageId) links[i].classList.add("is-active");
+        else links[i].classList.remove("is-active");
+      }
+    }
+
+    function scrollTopNice(){
+      try{
+        window.scrollTo({top:0, behavior:"smooth"});
+      }catch(e){
+        window.scrollTo(0,0);
+      }
+    }
+
+    function showPage(pageId, updateHash){
+      if (!pageIds[pageId]) pageId = "home";
+
+      for (var i=0; i<pages.length; i++){
+        pages[i].classList.remove("active");
+      }
+
+      var target = document.getElementById(pageId);
+      if (target) target.classList.add("active");
+
+      setActiveNav(pageId);
+      closeMenu();
+      scrollTopNice();
+
+      if (updateHash) {
+        if (location.hash !== "#" + pageId) {
+          // pushState يحافظ على الرجوع/التقدم
+          if (history && history.pushState) history.pushState(null, "", "#" + pageId);
+          else location.hash = pageId;
+        }
+      }
+    }
+
+    // ربط الروابط التي عليها data-page
+    var navLinks = document.querySelectorAll("a[data-page]");
+    for (var n=0; n<navLinks.length; n++){
+      navLinks[n].addEventListener("click", function(e){
+        var id = this.getAttribute("data-page");
+        if (id && pageIds[id]) {
+          e.preventDefault();
+          showPage(id, true);
+        }
+      });
+    }
+
+    // دعم الدخول المباشر عبر الهاش + زر الرجوع
+    function handleHash(){
+      var h = (location.hash || "").replace("#","");
+      if (pageIds[h]) showPage(h, false);
+    }
+
+    window.addEventListener("hashchange", handleHash);
+
+    // عند فتح الموقع
+    (function init(){
+      var h = (location.hash || "").replace("#","");
+      if (pageIds[h]) showPage(h, false);
+      else showPage("home", false);
+    })();
+
+    // ========= تأثيرات Reveal =========
+    var reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function(entries){
+        for (var i=0; i<entries.length; i++){
+          var e = entries[i];
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        }
+      }, { threshold: 0.14 });
+
+      for (var r=0; r<reveals.length; r++) io.observe(reveals[r]);
+    } else {
+      // fallback للمتصفحات الأقدم
+      for (var rr=0; rr<reveals.length; rr++) reveals[rr].classList.add("is-visible");
+    }
+
+    // ========= Toast + رسالة نجاح النموذج =========
+    var form = document.getElementById("contactForm");
+    var status = document.getElementById("formStatus");
+    var toast = document.getElementById("toast");
+    var toastTitle = document.getElementById("toastTitle");
+    var toastMsg = document.getElementById("toastMsg");
+
+    function showToast(title, msg){
+      if (!toast) return;
+      toastTitle.textContent = title;
+      toastMsg.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+    }
+
+    if (form) {
+      form.addEventListener("submit", function(ev){
+        ev.preventDefault();
+
+        var name = (document.getElementById("name").value || "").trim();
+        var phone = (document.getElementById("phone").value || "").trim();
+        var email = (document.getElementById("email").value || "").trim();
+        var packEl = document.getElementById("package");
+        var pack = packEl ? packEl.value : "";
+        var message = (document.getElementById("message").value || "").trim();
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!name || !phone || !email || !pack || !message) {
+          status.classList.add("show");
+          status.style.background = "rgba(251,191,36,.10)";
+          status.textContent = "رجاءً عبّئ جميع الحقول المطلوبة ثم أعد الإرسال.";
+          showToast("تنبيه ⚠️", "بعض الحقول فارغة. الرجاء إكمالها.");
+          return;
+        }
+
+        if (!emailPattern.test(email)) {
+          status.classList.add("show");
+          status.style.background = "rgba(251,191,36,.10)";
+          status.textContent = "⚠️ البريد الإلكتروني غير صحيح. الرجاء إدخال بريد إلكتروني صالح.";
+          showToast("خطأ في البريد الإلكتروني", "الرجاء إدخال بريد إلكتروني صحيح.");
+          return;
+        }
+
+        status.classList.add("show");
+        status.style.background = "rgba(52,211,153,.12)";
+        status.textContent = "✅ تم إرسال رسالتك بنجاح من الموقع. سنقوم بالرد عليك قريبًا.";
+        showToast("تم الإرسال ✅", "تم إرسال رسالتك بنجاح من الموقع.");
+
+        form.reset();
+        setTimeout(function(){ status.classList.remove("show"); }, 5500);
+      });
+    }
+
+    // سنة الفوتر
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
